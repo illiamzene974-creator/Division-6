@@ -35,7 +35,9 @@ small,.muted{color:var(--muted);font-size:12.5px}
 .err{color:var(--bad);font-size:13px;min-height:20px;margin-top:10px}
 .badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted)}
 .badge.live{color:var(--ok);border-color:#2f5a44}
-.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.item select{width:auto;margin:0;padding:6px 10px;font-size:13px}
+.item .acts{display:flex;gap:8px;align-items:center}
 .tabs button{font-family:'Cinzel',serif;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 20px;cursor:pointer}
 .tabs button.on{background:var(--pink);color:#2a1020;border-color:var(--pink);font-weight:700}
 .item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}
@@ -87,7 +89,7 @@ small,.muted{color:var(--muted);font-size:12.5px}
       <div><h2 id="hello" style="font-size:20px"></h2><small id="modehelp"></small></div>
       <span class="badge" id="mode"></span>
     </div>
-    <div class="tabs"><button class="on" data-p="pv">Verdicts</button><button data-p="pa">Articles de lois</button></div>
+    <div class="tabs"><button class="on" data-p="pv">Verdicts</button><button data-p="pa">Articles de lois</button><button data-p="pw">Avis de recherche</button><button data-p="ps">Senkaimon</button></div>
 
     <div id="pv">
       <div class="card"><h3>Ajouter un verdict</h3>
@@ -116,6 +118,14 @@ small,.muted{color:var(--muted);font-size:12.5px}
         </form></div>
       <div class="card"><h3>Articles ajoutés</h3><div id="alist"></div><small>Les articles d’origine (I à 8) ne sont pas listés ici.</small></div>
     </div>
+
+    <div id="pw" hidden>
+      <div class="card"><h3>Avis de recherche publiés</h3><div id="wlist"></div><small>Les avis se créent depuis la page publique (« Publier sur le site », avec le code haut gradé). Supprime ici ceux qui ne sont plus d’actualité, puis enregistre.</small></div>
+    </div>
+
+    <div id="ps" hidden>
+      <div class="card"><h3>Demandes d’ouverture de Senkaimon</h3><div id="slist"></div><small>Les changements de statut et suppressions sont enregistrés immédiatement.</small></div>
+    </div>
   </section>
 </div>
 
@@ -123,11 +133,12 @@ small,.muted{color:var(--muted);font-size:12.5px}
 
 <script>
 (function(){
-const FN='/.netlify/functions/save',$=id=>document.getElementById(id);
+const FN='/api/registre',SK='/api/senkaimon',$=id=>document.getElementById(id);
 let data={verdicts:[],articles:[],avis:[]},live=false,code='',name='',dirty=0;
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 async function loadData(){
-  try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch(_){}
+  try{const r=await fetch(FN,{cache:'no-store'});if(!r.ok)throw 0;data=await r.json()}
+  catch(_){try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch(__){}}
   data.verdicts=data.verdicts||[];data.articles=data.articles||[];data.avis=data.avis||[];
 }
 async function call(p){
@@ -148,9 +159,9 @@ function enter(){
   $('login').hidden=true;$('app').hidden=false;$('savebar').hidden=false;
   $('hello').textContent='Bienvenue, '+(name||'haut gradé');
   $('mode').textContent=live?'Enregistrement direct':'Mode export';$('mode').className='badge'+(live?' live':'');
-  $('modehelp').textContent=live?'Les modifications sont publiées sur le site après enregistrement.':'L’enregistrement direct est indisponible : le fichier data.json sera téléchargé, à remplacer sur le site.';
+  $('modehelp').textContent=live?'Les modifications sont publiées sur le site dès l’enregistrement.':'L’enregistrement direct est indisponible : le fichier data.json sera téléchargé, à remplacer sur le site.';
   fx('Accès accordé','Bienvenue, '+(name||'haut gradé'));
-  loadData().then(render);
+  loadData().then(render);if(live)loadSk();
 }
 $('lform').addEventListener('submit',async()=>{
   name=$('l-name').value.trim();code=$('l-code').value;$('l-err').textContent='';
@@ -168,7 +179,8 @@ $('l-off').onclick=()=>{name=$('l-name').value.trim();live=false;enter()};
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  $('pv').hidden=b.dataset.p!=='pv';$('pa').hidden=b.dataset.p!=='pa';
+  ['pv','pa','pw','ps'].forEach(p=>$(p).hidden=b.dataset.p!==p);
+  if(b.dataset.p==='ps'&&live)loadSk();
 });
 $('a-art').onchange=()=>{$('a-newbox').hidden=$('a-art').value!=='new'};
 
@@ -186,6 +198,32 @@ function render(){
   const al=$('alist');al.replaceChildren();
   data.articles.forEach((a,i)=>al.append(row(data.articles,i,'Art. '+a.id+' — '+(a.title||''),'Article '+a.art+(a.artTitle?' · '+a.artTitle:'')+(a.gravite?' · '+a.gravite:''))));
   if(!data.articles.length)al.append(mk('p','muted','Aucun article ajouté.'));
+  const wl=$('wlist');wl.replaceChildren();
+  data.avis.forEach((a,i)=>wl.append(row(data.avis,i,a.nom||'—',[a.alias,a.prime,a.emission?'émis le '+a.emission:''].filter(Boolean).join(' · '))));
+  if(!data.avis.length)wl.append(mk('p','muted','Aucun avis publié.'));
+}
+// Senkaimon : lecture et mise à jour directes en base
+const ST={attente:'En attente',parti:'Parti',revenu:'Revenu',refuse:'Refusé'};
+async function sk(method,body){
+  const r=await fetch(SK,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,code})});
+  let j={};try{j=await r.json()}catch(_){}
+  if(!r.ok)throw new Error(j.error||'Échec');return j;
+}
+async function loadSk(){
+  const sl=$('slist');let rows=[];
+  try{const r=await fetch(SK,{cache:'no-store'});if(!r.ok)throw 0;rows=await r.json()}catch(_){sl.replaceChildren(mk('p','muted','Registre injoignable.'));return}
+  sl.replaceChildren();
+  if(!rows.length){sl.append(mk('p','muted','Aucune demande.'));return}
+  rows.forEach(d=>{
+    const it=mk('div','item'),l=mk('div'),when=new Date(d.createdAt).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    l.append(mk('b',null,d.motif),mk('br'),mk('span',null,[d.destination,d.personnes?d.personnes+' pers.':'',d.duree,d.shinigami,d.materiel?'Matériel : '+d.materiel:'',when,d.urgence?'URGENCE':''].filter(Boolean).join(' · ')));
+    const acts=mk('div','acts'),sel=mk('select');
+    Object.entries(ST).forEach(([k,v])=>{const o=mk('option',null,v);o.value=k;if(k===d.statut)o.selected=true;sel.append(o)});
+    sel.onchange=async()=>{sel.disabled=true;try{await sk('PATCH',{id:d.id,statut:sel.value});d.statut=sel.value}catch(e){alert(e.message);sel.value=d.statut}sel.disabled=false};
+    const x=mk('button','x','×');x.type='button';x.title='Supprimer';
+    x.onclick=async()=>{if(!confirm('Supprimer cette demande ?'))return;try{await sk('DELETE',{id:d.id});it.remove()}catch(e){alert(e.message)}};
+    acts.append(sel,x);it.append(l,acts);sl.append(it);
+  });
 }
 const ids=t=>t.split(/[\s,;]+/).map(x=>x.trim().replace('.','-')).filter(Boolean);
 $('v-add').onclick=()=>{
@@ -211,7 +249,7 @@ $('save').onclick=async()=>{
     $('msg').className='msg';$('msg').textContent='Enregistrement…';
     try{
       const {status,json:j}=await call({action:'save',code,name,data});
-      if(status===200&&j.ok){dirty=0;$('msg').className='msg ok';$('msg').textContent='Enregistré. Le site se met à jour d’ici une minute.';return}
+      if(status===200&&j.ok){dirty=0;if(j.data){data=j.data;render()}$('msg').className='msg ok';$('msg').textContent='Enregistré. Le site est à jour.';return}
       $('msg').className='msg bad';$('msg').textContent=(j&&j.error)||'Échec de l’enregistrement';
     }catch(_){$('msg').className='msg bad';$('msg').textContent='Serveur injoignable'}
     $('save').disabled=false;return;
