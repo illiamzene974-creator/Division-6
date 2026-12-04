@@ -927,7 +927,9 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
             <button class="btn ghost" type="button" id="b-copy">Copier l’entrée</button>
             <button class="btn ghost" type="button" id="b-print">Imprimer</button>
           </div>
-          <small>« Ajouter » affiche l’avis jusqu’au rechargement. « Copier l’entrée » donne la ligne à coller dans la liste <code>AVIS</code> du fichier pour le rendre permanent.</small>
+          <label style="margin-top:16px">Code haut gradé (pour publier)<input id="f-code" type="password" placeholder="Code d’accès" autocomplete="off"></label>
+          <div class="btnrow"><button class="btn" type="button" id="b-pub">Publier sur le site</button></div>
+          <small>« Ajouter » affiche l’avis jusqu’au rechargement. « Publier sur le site » l’enregistre dans le registre officiel, visible par tous (code haut gradé requis).</small>
         </form>
         <div id="preview"></div>
       </div>
@@ -955,11 +957,11 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
           <label>Matériel ou ressources transportés<input id="s-mat" placeholder="Aucun" autocomplete="off"></label>
           <label class="oath"><input id="s-urg" type="checkbox"> Procédure d’urgence (à régulariser ensuite)</label>
           <div class="btnrow"><button class="btn" type="button" id="s-copy">Copier la demande</button><button class="btn ghost" type="button" id="s-add">Ajouter au registre</button></div>
-          <small>Le registre n’est conservé que pendant la session.</small>
+          <small>« Ajouter au registre » transmet la demande à la 6ᵉ Division ; son statut est mis à jour par les hauts gradés.</small>
         </form>
         <div class="card sk" id="spreview"></div>
       </div>
-      <h4 class="sub-h" id="sregh" hidden style="margin-top:22px">Registre des ouvertures (cette session)</h4>
+      <h4 class="sub-h" id="sregh" hidden style="margin-top:22px">Registre des ouvertures</h4>
       <div id="sreg"></div>
     </section>
 
@@ -1112,8 +1114,9 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 <script>
 (async function(){
 let DATA={verdicts:[],articles:[],avis:[]};
-try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),3500);const r=await fetch('data.json',{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;DATA=await r.json()}
-catch(_){try{DATA=JSON.parse(document.getElementById('data-fallback').textContent)}catch(__){}}
+async function getJSON(u,ms){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{cache:'no-store',signal:ac.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(to)}}
+try{DATA=await getJSON('/api/registre',4500)}
+catch(_){try{DATA=await getJSON('data.json',3000)}catch(__){try{DATA=JSON.parse(document.getElementById('data-fallback').textContent)}catch(___){}}}
 const arr=v=>Array.isArray(v)?v.filter(o=>o&&typeof o==='object'):[];
 DATA.verdicts=arr(DATA.verdicts);DATA.avis=arr(DATA.avis);DATA.articles=arr(DATA.articles).filter(a=>a.art&&a.id);
 let rpName='';try{rpName=sessionStorage.getItem('rpName')||''}catch(_){}
@@ -1437,6 +1440,18 @@ async function copyText(t,msg){
 }
 fv('b-add').onclick=()=>{const a=readForm();if(!a.nom){toast('Indique un nom');fv('f-nom').focus();return}alist.prepend(posterEl(a));refreshAvis();toast('Avis ajouté à la liste');alist.scrollIntoView({behavior:'smooth',block:'start'})};
 fv('b-copy').onclick=()=>{const a=readForm();if(!a.nom){toast('Indique un nom');fv('f-nom').focus();return}copyText(JSON.stringify(a)+',','Entrée copiée — colle-la dans AVIS')};
+fv('b-pub').onclick=async()=>{
+  const a=readForm();if(!a.nom){toast('Indique un nom');fv('f-nom').focus();return}
+  const code=fv('f-code').value;if(!code){toast('Saisis le code haut gradé');fv('f-code').focus();return}
+  const btn=fv('b-pub');btn.disabled=true;
+  try{
+    const r=await fetch('/api/registre',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'add-avis',code,name:rpName,avis:a})});
+    let j={};try{j=await r.json()}catch(_){}
+    if(r.ok&&j.ok){alist.prepend(posterEl(a));refreshAvis();fv('aform').reset();fv('f-code').value='';drawPreview();toast('Avis publié sur le site');alist.scrollIntoView({behavior:'smooth',block:'start'})}
+    else toast(r.status===401?'Code incorrect':(j.error||'Publication impossible'));
+  }catch(_){toast('Serveur injoignable')}
+  btn.disabled=false;
+};
 fv('b-print').onclick=()=>{document.body.classList.add('print-poster');window.print();setTimeout(()=>document.body.classList.remove('print-poster'),400)};
 
 // Réformes : demande d'ouverture de Senkaimon
@@ -1455,14 +1470,24 @@ fv('b-print').onclick=()=>{document.body.classList.add('print-poster');window.pr
   const text=r=>'DEMANDE D’OUVERTURE DE SENKAIMON'+(r.urg?' — URGENCE':'')+'\n'+lines(r).map(([k,v])=>k+' : '+(v||'—')).join('\n')+'\nÀ transmettre à la 6ᵉ Division (Art. 3.6).';
   const need=r=>{if(!r.motif){toast('Indique un motif');g('s-motif').focus();return true}};
   g('s-copy').onclick=()=>{const r=req();if(need(r))return;copyText(text(r),'Demande copiée')};
-  const ST=['En attente','Parti','Revenu'];
-  g('s-add').onclick=()=>{
+  const ST={attente:'En attente',parti:'Parti',revenu:'Revenu',refuse:'Refusé'};
+  function regRow(d,top){
+    const row=mk('div','item'),l=mk('div');
+    const when=new Date(d.createdAt).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    l.append(mk('b',null,d.motif),mk('br'),mk('span',null,d.destination+' · '+(d.personnes?d.personnes+' pers. · ':'')+when+(d.urgence?' · URGENCE':'')));
+    row.append(l,mk('span','chip',ST[d.statut]||ST.attente));
+    top?g('sreg').prepend(row):g('sreg').append(row);g('sregh').hidden=false;
+  }
+  fetch('/api/senkaimon',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(rows=>{if(Array.isArray(rows))rows.forEach(d=>regRow(d,false))}).catch(()=>{});
+  g('s-add').onclick=async()=>{
     const r=req();if(need(r))return;
-    const row=mk('div','item'),l=mk('div'),b=mk('button','chip stbtn',ST[0]);b.type='button';let i=0;
-    b.onclick=()=>{i=(i+1)%3;b.textContent=ST[i]};
-    const when=new Date().toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-    l.append(mk('b',null,r.motif),mk('br'),mk('span',null,r.dest+' · '+(r.nb?r.nb+' pers. · ':'')+when+(r.urg?' · URGENCE':'')));
-    row.append(l,b);g('sreg').prepend(row);g('sregh').hidden=false;toast('Ajouté au registre (cette session)');
+    const b=g('s-add');b.disabled=true;
+    try{
+      const res=await fetch('/api/senkaimon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({motif:r.motif,destination:r.dest,shinigami:r.shin,personnes:r.nb,duree:r.duree,materiel:r.mat,urgence:r.urg})});
+      if(!res.ok)throw 0;
+      regRow(await res.json(),true);g('sform').reset();draw();toast('Demande transmise à la 6ᵉ Division');
+    }catch(_){toast('Envoi impossible pour le moment')}
+    b.disabled=false;
   };
 })();
 
