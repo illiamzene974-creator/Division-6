@@ -1,0 +1,180 @@
+{
+  "verdicts": [
+    {
+      "date": "22 novembre",
+      "accuse": "Tōketsu Tsunayashiro",
+      "division": "Paria — déchu de toute protection patronymique et nobiliaire (Art. 2.2)",
+      "chefs": [
+        "I-1",
+        "I-3",
+        "2-2",
+        "2-3",
+        "3-1",
+        "4-1",
+        "4-2",
+        "5-1",
+        "5-3",
+        "6-1",
+        "6-2",
+        "6-3",
+        "6-5",
+        "7-1",
+        "7-2",
+        "7-4"
+      ],
+      "sentence": "Peine capitale",
+      "gravite": "capitale",
+      "note": "Condamné à mort par la Chambre des 46. Biens, titres et artefacts confisqués par l’État ; sentence sans appel, recours ni grâce (Art. 6.1, 6.3 et 6.5).",
+      "acte": {
+        "intro": "Conformément à l’autorité législative, judiciaire et exécutive suprême de la Chambre des Quarante-Six, et en vertu des dispositions du Code des Arcanes (notamment les Articles I, 2, 4, 5, 6 et 7), la Chambre proclame l’ouverture officielle de l’audience de jugement à l’encontre du paria Tōketsu Tsunayashiro, déchu de toute protection patronymique et nobiliaire (Article 2.2).",
+        "sections": [
+          {
+            "titre": "I. Crimes contre l’Institution, la Souveraineté et l’Équilibre",
+            "points": [
+              "Assassinat de treize membres de la Central 46, crime de lèse-majesté suprême et atteinte directe à l’inviolabilité de la Chambre (Articles I.1 et I.3).",
+              "Meurtre de deux Capitaines du Gotei 13, portant une atteinte irréparable aux forces armées subordonnées à l’État (Article 3.1).",
+              "Trouble majeur à la stabilisation des trois mondes, mettant en péril l’Équilibre fondamental protégé par la Chambre.",
+              "Appartenance à un régime politique extrême et statut de chef de secte, constituant une entreprise de sédition organisée contre l’autorité unique de la Central 46 (Article 4.1).",
+              "Manipulation systémique des instances et des esprits dans le but de subvertir l’ordre établi."
+            ]
+          },
+          {
+            "titre": "II. Crimes de Sang, Barbarie et Expérimentations Proscrites",
+            "points": [
+              "Génocide de masse et meurtres de civils perpétrés en violation absolue des lois de la Soul Society.",
+              "Actes de barbarie et sévices infligés au mépris de toute règle d’honneur ou de justice.",
+              "Expériences illégales répétées et détention d’infrastructures illégales, incluant la libération d’entités aberrantes ayant transformé l’examen final en bain de sang."
+            ]
+          },
+          {
+            "titre": "III. Dévastation Territoriale et Infrastructures Stratégiques",
+            "points": [
+              "Annihilation de plusieurs hectares du Rukongai et destruction de biens publics.",
+              "Affaiblissement du mur de Sekiseki ainsi que des infrastructures du Seireitei, compromettant la défense même du siège de la Chambre.",
+              "Trouble grave à l’ordre public et rupture des sceaux de confinement et de détention (Article 5.3)."
+            ]
+          },
+          {
+            "titre": "IV. Crimes Documentaires, Spoliation et Atteintes aux Mœurs",
+            "points": [
+              "Vol de dossiers classés secret d’État et reprise de documents volés à Kamo Tsunayashiro, constitutifs de vol sacré et d’espionnage documentaire envers les archives scellées (Articles 7.1, 7.2 et 7.4).",
+              "Faux et usage de faux dans le maquillage et l’altération de pièces et registres officiels (Article 4.2).",
+              "Proxénétisme et atteintes aux mœurs, entachant irrémédiablement la dignité requise au sein du Seireitei."
+            ]
+          },
+          {
+            "titre": "V. Déviances Psychologiques, Aliénation Mentale et Dangerosité Spirituelle",
+            "points": [
+              "Schizophrénie paranoïde aiguë, caractérisée par une dissociation profonde de la réalité, des hallucinations sensorielles persistantes et une instabilité mentale rendant l’accusé totalement imprévisible.",
+              "Misanthropie radicale et pathologique, traduisant une haine viscérale envers les âmes, les civils et l’ensemble des membres de la Soul Society.",
+              "Sociopathie clinique et absence totale d’empathie, marquée par une incapacité à ressentir le moindre remords face aux massacres et aux tortures infligés.",
+              "Mégalomanie délirante et complexe de persécution, poussant l’individu à se placer au-dessus des lois sacrées de la Chambre tout en s’estimant victime d’un complot imaginaire.",
+              "Compulsions sadiques et pulsions destructrices incontrôlables, constituant une menace psychique et spirituelle permanente pour quiconque approche le condamné."
+            ]
+          }
+        ],
+        "mesures": [
+          "En application de l’Article 6.1 et de l’Article 6.5 du Code des Arcanes, les décrets et sentences de la Chambre prévalent sur toute règle de division ou coutume familiale, et ne sont susceptibles d’aucun appel, recours ou demande de grâce. L’intégralité des biens, titres et artefacts de l’accusé demeure placée sous confiscation d’État (Article 6.3).",
+          "Nulle ingérence extérieure, filature ou tentative de prise de contact verbale avec le paria ne sera tolérée sous peine d’exécution sommaire pour trahison (Articles 2.3, 5.1 et 6.2)."
+        ],
+        "signature": "La Central 46"
+      }
+    }
+  ],
+  "articles": [
+    {
+      "art": "3",
+      "id": "3.4",
+      "title": "Des Inspections Trimestrielles",
+      "text": "Toutes les divisions du Gotei 13 sont soumises, tous les trois mois, à une inspection générale de leurs registres administratifs, effectifs, stocks, équipements et installations. Un rapport détaillé est transmis au chef de la 6e Division, qui centralise le suivi des anomalies. Sous réserve de l’Article 2.3, l’inspection d’un noble ou d’un protégé de la Chambre exige un ordre de mission scellé.",
+      "gravite": "mineur"
+    },
+    {
+      "art": "3",
+      "id": "3.5",
+      "title": "Du Contrôle des Divisions à Risque",
+      "text": "Toute division dont les projets ont déjà causé un incident, notamment la 12e Division, transmet régulièrement à la 6e Division l’inventaire de ses ressources et substances, la liste de ses équipements à risque, le registre de ses expériences en cours, la déclaration de ses projets sensibles et le bilan de ses procédures de confinement. La recherche n’est pas entravée : elle est surveillée.",
+      "gravite": "majeur"
+    },
+    {
+      "art": "3",
+      "id": "3.6",
+      "title": "De l’Autorisation des Senkaimon",
+      "text": "Toute ouverture d’un Senkaimon exige une demande préalable à la 6e Division, précisant le motif, la destination, l’identité des shinigami, le nombre de personnes, la durée prévue et la nature du matériel transporté. Un registre centralisé consigne chaque ouverture, départ et retour. En cas d’urgence, la 6e Division est notifiée sans délai et l’autorisation régularisée au plus tôt.",
+      "gravite": "majeur"
+    },
+    {
+      "art": "9",
+      "artTitle": "Infractions mineures",
+      "id": "9.1",
+      "title": "Du Retard de Déclaration",
+      "text": "Tout retard dans la transmission d’un registre, d’un rapport ou d’un inventaire exigé par la Chambre ou par la 6e Division est puni d’un avertissement écrit, puis d’une amende en cas de récidive.",
+      "gravite": "mineur"
+    },
+    {
+      "art": "9",
+      "id": "9.2",
+      "title": "De l’Omission Administrative",
+      "text": "Un registre incomplet ou erroné, sans intention de tromper, est puni d’un rappel à l’ordre et d’une correction sous sept jours. L’intention de tromper relève de l’Article 4.2.",
+      "gravite": "mineur"
+    },
+    {
+      "art": "9",
+      "id": "9.3",
+      "title": "De la Contribution Annuelle des Divisions",
+      "text": "Chaque division verse une contribution annuelle calculée selon ses installations : nombre de bâtiments, superficie, complexité et valeur des infrastructures, besoins d’entretien et de sécurité. Chaque division transmet un inventaire annuel de ses installations ; les sommes collectées sont centralisées et font l’objet d’un bilan financier annuel. Le défaut de paiement est puni d’une majoration.",
+      "gravite": "mineur"
+    },
+    {
+      "art": "9",
+      "id": "9.4",
+      "title": "De l’Absence Injustifiée et du Manquement à la Tenue",
+      "text": "L’absence injustifiée à un appel ou à un rassemblement, ou le manquement à la tenue réglementaire, est puni du retrait temporaire des permissions de sortie.",
+      "gravite": "mineur"
+    },
+    {
+      "art": "9",
+      "id": "9.5",
+      "title": "De l’Usage Non Déclaré d’une Installation",
+      "text": "L’utilisation d’une installation sans déclaration préalable à sa division est punie d’un avertissement écrit et de la remise en conformité, à la charge de l’auteur.",
+      "gravite": "mineur"
+    },
+    {
+      "art": "10",
+      "artTitle": "Infractions majeures",
+      "id": "10.1",
+      "title": "De l’Obstruction à une Inspection",
+      "text": "Refuser l’accès à un inspecteur, dissimuler des stocks, des effectifs ou des équipements, ou détruire un registre avant une inspection est puni de la cour martiale et de la radiation définitive.",
+      "gravite": "majeur"
+    },
+    {
+      "art": "10",
+      "id": "10.2",
+      "title": "De l’Ouverture Non Autorisée d’un Senkaimon",
+      "text": "Ouvrir ou franchir un Senkaimon sans l’autorisation de la 6e Division, hors procédure d’urgence régularisée, est puni de la cour martiale. La peine capitale est encourue si l’ouverture a servi à l’infiltration, à l’espionnage ou à la fuite d’informations.",
+      "gravite": "majeur"
+    },
+    {
+      "art": "10",
+      "id": "10.3",
+      "title": "De la Contrebande Intermondes",
+      "text": "Transporter vers ou depuis Karakura Town, le Monde des Humains, le Hueco Mundo ou tout autre territoire, sans déclaration, du matériel, des ressources ou des substances est puni de la confiscation intégrale des biens et de l’exil forcé, ou de la peine capitale selon la gravité.",
+      "gravite": "majeur"
+    },
+    {
+      "art": "10",
+      "id": "10.4",
+      "title": "De la Dissimulation de Projets Sensibles",
+      "text": "Dissimuler une expérience, une substance ou une installation dangereuse pour le Seireitei est puni de la cour martiale et de la radiation définitive. La peine capitale est encourue si le danger s’est réalisé.",
+      "gravite": "majeur"
+    },
+    {
+      "art": "10",
+      "id": "10.5",
+      "title": "Du Manquement aux Procédures de Confinement",
+      "text": "Le chef d’une division répond personnellement de toute fuite ou rupture de confinement imputable à un manquement aux procédures de sécurité de sa division : il est puni de la rétrogradation, et de la cour martiale si la rupture a causé la mort d’un membre du Gotei 13.",
+      "gravite": "majeur"
+    }
+  ],
+  "avis": []
+}

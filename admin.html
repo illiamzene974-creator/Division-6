@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration — Sixième Division</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e58fb0;--bg:#120d14;--card:#241a2a;--line:#3a2d42;--muted:#9a8c9c;--text:#f1e6ee;--surf:#2c2030;--ok:#7fcf9f;--bad:#e5584f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% -10%,#2a1b30,var(--bg) 55%) fixed;color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;min-height:100vh;padding:0 20px 90px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:'Cinzel',serif}
+header{text-align:center;padding:40px 0 18px}
+.seal{width:64px;height:64px;border:2px solid var(--pink);border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:28px;color:var(--pink);background:#1b1220}
+header h1{font-size:26px;letter-spacing:.08em}
+header p{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+label{display:block;font-size:13.5px;font-weight:600;margin-top:14px}
+label em{color:var(--bad);font-style:normal}
+input,select,textarea{display:block;width:100%;margin-top:7px;background:var(--surf);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 14px;font:400 15px 'Inter',sans-serif}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
+small,.muted{color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr;gap:0}}
+.btn{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.05em;background:var(--pink);color:#2a1020;border:0;border-radius:999px;padding:11px 24px;cursor:pointer;margin-top:18px;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin-top:10px}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted)}
+.badge.live{color:var(--ok);border-color:#2f5a44}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{font-family:'Cinzel',serif;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 20px;cursor:pointer}
+.tabs button.on{background:var(--pink);color:#2a1020;border-color:var(--pink);font-weight:700}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}
+.item b{font-family:'Playfair Display',serif;font-weight:500}
+.item span{color:var(--muted);font-size:13px}
+.x{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer}
+.x:hover{color:var(--bad);border-color:var(--bad)}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:center;z-index:5}
+.savebar .btn{margin:0}
+.savebar .msg{font-size:13.5px;color:var(--muted)}
+.savebar .msg.ok{color:var(--ok)}.savebar .msg.bad{color:var(--bad)}
+/* effet de connexion */
+#lfx{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,rgba(18,13,20,.72),rgba(18,13,20,.95));animation:lfxin .35s ease-out both}
+#lfx.out{animation:lfxout .65s ease-in forwards;pointer-events:none}
+#lfx::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--pink),#fff,var(--pink),transparent);box-shadow:0 0 26px var(--pink);animation:lfxscan 1.1s .1s cubic-bezier(.5,0,.5,1) both}
+.lfx-ring{position:absolute;width:150px;height:150px;border:2px solid var(--pink);border-radius:50%;opacity:0;animation:lfxring 1.5s .25s ease-out both}
+.lfx-ring.r2{animation-delay:.55s}
+.lfx-box{position:relative;text-align:center;padding:0 20px}
+.lfx-k{font:700 58px 'Cinzel',serif;color:var(--pink);text-shadow:0 0 30px var(--pink);animation:lfxk .6s .3s ease-out both}
+.lfx-t{display:inline-block;font-family:'Cinzel',serif;font-size:clamp(20px,5vw,28px);letter-spacing:.18em;text-transform:uppercase;margin-top:6px;clip-path:inset(0 100% 0 0);animation:lfxtype .9s .6s steps(22,end) forwards}
+.lfx-s{font-size:clamp(15px,3.6vw,18px);letter-spacing:.1em;margin-top:10px;opacity:0;animation:lfxfade .5s 1.35s both}
+@keyframes lfxin{from{opacity:0}to{opacity:1}}@keyframes lfxout{to{opacity:0;transform:scale(1.04)}}
+@keyframes lfxscan{from{top:0;opacity:1}to{top:100%;opacity:0}}
+@keyframes lfxring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes lfxk{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
+@keyframes lfxtype{to{clip-path:inset(0 0 0 0)}}@keyframes lfxfade{to{opacity:1}}
+.shake{animation:shakeb .45s}@keyframes shakeb{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="seal">六</div><h1>Administration</h1><p>Sixième Division · accès réservé aux hauts gradés</p></header>
+
+  <!-- Connexion -->
+  <section id="login">
+    <form class="card" id="lform" onsubmit="return false">
+      <label>Nom RP<input id="l-name" autocomplete="off" maxlength="40" placeholder="Ton nom RP"></label>
+      <label>Code haut gradé<input id="l-code" type="password" autocomplete="off" placeholder="Code d’accès"></label>
+      <div class="err" id="l-err" role="alert"></div>
+      <button class="btn" id="l-go" type="submit">Se connecter</button>
+      <button class="btn ghost" id="l-off" type="button" hidden>Continuer en mode export</button>
+    </form>
+  </section>
+
+  <!-- Application -->
+  <section id="app" hidden>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><h2 id="hello" style="font-size:20px"></h2><small id="modehelp"></small></div>
+      <span class="badge" id="mode"></span>
+    </div>
+    <div class="tabs"><button class="on" data-p="pv">Verdicts</button><button data-p="pa">Articles de lois</button></div>
+
+    <div id="pv">
+      <div class="card"><h3>Ajouter un verdict</h3>
+        <form id="vform" onsubmit="return false">
+          <div class="grid2"><label>Date<input id="v-date" placeholder="22 novembre"></label><label>Accusé <em>*</em><input id="v-acc" placeholder="Nom de l’accusé"></label></div>
+          <label>Division / statut<input id="v-div" placeholder="Paria, Division 12…"></label>
+          <label>Articles visés<input id="v-chefs" placeholder="4.1, 7.1, 5.3"></label>
+          <div class="grid2"><label>Sentence <em>*</em><input id="v-sent" placeholder="Peine capitale"></label>
+            <label style="display:flex;gap:10px;align-items:center;margin-top:34px"><input id="v-cap" type="checkbox" style="width:auto;margin:0"> Sentence capitale (en rouge)</label></div>
+          <label>Note<textarea id="v-note" placeholder="Résumé du jugement"></textarea></label>
+          <button class="btn" id="v-add" type="button">Ajouter le verdict</button>
+        </form></div>
+      <div class="card"><h3>Verdicts en vigueur</h3><div id="vlist"></div></div>
+    </div>
+
+    <div id="pa" hidden>
+      <div class="card"><h3>Ajouter un article de loi</h3>
+        <form id="aform" onsubmit="return false">
+          <label>Article parent
+            <select id="a-art"><option value="I">I — Souveraineté et inviolabilité de la Chambre</option><option value="2">2 — Statut de la haute noblesse</option><option value="3">3 — Discipline et contrôle des divisions</option><option value="4">4 — Crimes contre l’État et sédition</option><option value="5">5 — Criminels d’État et crises</option><option value="6">6 — Procédures judiciaires</option><option value="7">7 — Propriété de l’État et vol</option><option value="8">8 — Lois martiales d’exception</option><option value="9">9 — Infractions mineures</option><option value="10">10 — Infractions majeures</option><option value="new">Nouvel article…</option></select></label>
+          <div id="a-newbox" hidden class="grid2"><label>Numéro du nouvel article <em>*</em><input id="a-num" placeholder="9"></label><label>Titre du nouvel article <em>*</em><input id="a-atitle" placeholder="Titre"></label></div>
+          <div class="grid2"><label>Numéro du sous-article <em>*</em><input id="a-id" placeholder="4.6"></label><label>Titre <em>*</em><input id="a-title" placeholder="De la…"></label></div>
+          <label>Gravité<select id="a-grav"><option value="">—</option><option value="mineur">Mineur</option><option value="majeur">Majeur</option></select></label>
+          <label>Texte <em>*</em><textarea id="a-text" placeholder="Texte de l’article"></textarea></label>
+          <button class="btn" id="a-add" type="button">Ajouter l’article</button>
+        </form></div>
+      <div class="card"><h3>Articles ajoutés</h3><div id="alist"></div><small>Les articles d’origine (I à 8) ne sont pas listés ici.</small></div>
+    </div>
+  </section>
+</div>
+
+<div class="savebar" id="savebar" hidden><span class="msg" id="msg">Aucune modification</span><button class="btn" id="save" disabled>Enregistrer</button></div>
+
+<script>
+(function(){
+const FN='/.netlify/functions/save',$=id=>document.getElementById(id);
+let data={verdicts:[],articles:[],avis:[]},live=false,code='',name='',dirty=0;
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function loadData(){
+  try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch(_){}
+  data.verdicts=data.verdicts||[];data.articles=data.articles||[];data.avis=data.avis||[];
+}
+async function call(p){
+  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+  let j={};try{j=await r.json()}catch(_){}
+  return {status:r.status,json:j};
+}
+function fx(title,sub){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const o=mk('div');o.id='lfx';const b=mk('div','lfx-box');
+  b.append(mk('div','lfx-k','認'),mk('div','lfx-t',title),mk('div','lfx-s',sub));
+  o.append(mk('div','lfx-ring'),mk('div','lfx-ring r2'),b);document.body.append(o);
+  const end=()=>{if(!o.isConnected||o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>o.remove(),650)};
+  o.addEventListener('click',end);setTimeout(end,2100);
+}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function enter(){
+  $('login').hidden=true;$('app').hidden=false;$('savebar').hidden=false;
+  $('hello').textContent='Bienvenue, '+(name||'haut gradé');
+  $('mode').textContent=live?'Enregistrement direct':'Mode export';$('mode').className='badge'+(live?' live':'');
+  $('modehelp').textContent=live?'Les modifications sont publiées sur le site après enregistrement.':'L’enregistrement direct est indisponible : le fichier data.json sera téléchargé, à remplacer sur le site.';
+  fx('Accès accordé','Bienvenue, '+(name||'haut gradé'));
+  loadData().then(render);
+}
+$('lform').addEventListener('submit',async()=>{
+  name=$('l-name').value.trim();code=$('l-code').value;$('l-err').textContent='';
+  if(!code){$('l-err').textContent='Saisis le code.';return}
+  $('l-go').disabled=true;
+  try{
+    const {status,json}=await call({action:'check',code,name});
+    if(status===200&&json.ok){live=json.live!==false;enter()}
+    else if(status===401){$('l-err').textContent='Code incorrect.';shake($('lform'))}
+    else{$('l-err').textContent='Enregistrement direct indisponible (fonction non installée ou mal configurée).';$('l-off').hidden=false}
+  }catch(_){$('l-err').textContent='Serveur injoignable : enregistrement direct indisponible.';$('l-off').hidden=false}
+  $('l-go').disabled=false;
+});
+$('l-off').onclick=()=>{name=$('l-name').value.trim();live=false;enter()};
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $('pv').hidden=b.dataset.p!=='pv';$('pa').hidden=b.dataset.p!=='pa';
+});
+$('a-art').onchange=()=>{$('a-newbox').hidden=$('a-art').value!=='new'};
+
+function touch(){dirty++;$('save').disabled=false;$('msg').className='msg';$('msg').textContent=dirty+' modification'+(dirty>1?'s':'')+' en attente';render()}
+function row(list,i,title,sub){
+  const it=mk('div','item'),l=mk('div');l.append(mk('b',null,title),mk('br'),mk('span',null,sub));
+  const x=mk('button','x','×');x.type='button';x.title='Supprimer';
+  x.onclick=()=>{if(confirm('Supprimer cette entrée ?')){list.splice(i,1);touch()}};
+  it.append(l,x);return it;
+}
+function render(){
+  const vl=$('vlist');vl.replaceChildren();
+  data.verdicts.forEach((v,i)=>vl.append(row(data.verdicts,i,v.accuse||'—',[v.date||'Date non consignée',v.sentence].filter(Boolean).join(' · '))));
+  if(!data.verdicts.length)vl.append(mk('p','muted','Aucun verdict.'));
+  const al=$('alist');al.replaceChildren();
+  data.articles.forEach((a,i)=>al.append(row(data.articles,i,'Art. '+a.id+' — '+(a.title||''),'Article '+a.art+(a.artTitle?' · '+a.artTitle:'')+(a.gravite?' · '+a.gravite:''))));
+  if(!data.articles.length)al.append(mk('p','muted','Aucun article ajouté.'));
+}
+const ids=t=>t.split(/[\s,;]+/).map(x=>x.trim().replace('.','-')).filter(Boolean);
+$('v-add').onclick=()=>{
+  const acc=$('v-acc').value.trim(),sent=$('v-sent').value.trim();
+  if(!acc||!sent){$('msg').className='msg bad';$('msg').textContent='Accusé et sentence obligatoires';return}
+  const v={date:$('v-date').value.trim(),accuse:acc,division:$('v-div').value.trim(),chefs:ids($('v-chefs').value),sentence:sent,note:$('v-note').value.trim()};
+  if($('v-cap').checked)v.gravite='capitale';
+  Object.keys(v).forEach(k=>{if(v[k]===''||(Array.isArray(v[k])&&!v[k].length))delete v[k]});
+  data.verdicts.unshift(v);$('vform').reset();touch();
+};
+$('a-add').onclick=()=>{
+  let art=$('a-art').value,artTitle='';
+  const id=$('a-id').value.trim(),title=$('a-title').value.trim(),text=$('a-text').value.trim();
+  if(art==='new'){art=$('a-num').value.trim();artTitle=$('a-atitle').value.trim();if(!art||!artTitle){$('msg').className='msg bad';$('msg').textContent='Numéro et titre du nouvel article requis';return}}
+  if(!id||!title||!text){$('msg').className='msg bad';$('msg').textContent='Numéro, titre et texte obligatoires';return}
+  const a={art,id,title,text};if(artTitle)a.artTitle=artTitle;if($('a-grav').value)a.gravite=$('a-grav').value;
+  data.articles.push(a);$('aform').reset();$('a-newbox').hidden=true;touch();
+};
+$('save').onclick=async()=>{
+  $('save').disabled=true;
+  const json=JSON.stringify(data,null,2);
+  if(live){
+    $('msg').className='msg';$('msg').textContent='Enregistrement…';
+    try{
+      const {status,json:j}=await call({action:'save',code,name,data});
+      if(status===200&&j.ok){dirty=0;$('msg').className='msg ok';$('msg').textContent='Enregistré. Le site se met à jour d’ici une minute.';return}
+      $('msg').className='msg bad';$('msg').textContent=(j&&j.error)||'Échec de l’enregistrement';
+    }catch(_){$('msg').className='msg bad';$('msg').textContent='Serveur injoignable'}
+    $('save').disabled=false;return;
+  }
+  const a=mk('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='data.json';document.body.append(a);a.click();a.remove();
+  try{await navigator.clipboard.writeText(json)}catch(_){}
+  dirty=0;$('msg').className='msg ok';$('msg').textContent='data.json téléchargé (et copié). Remplace-le sur le site.';
+};
+})();
+</script>
+</body>
+</html>
